@@ -23,6 +23,7 @@
                     <th>Kota</th>
                     <th>Jumlah</th>
                     <th>Total</th>
+                    <th>Pembayaran</th>
                     <th>Status</th>
                     <th>Tanggal</th>
                     <th style="width:120px">Aksi</th>
@@ -38,10 +39,17 @@
                         <td>{{ $pesanan->kota }}</td>
                         <td>{{ $pesanan->detail_sum_jumlah }} item</td>
                         <td class="fw-bold">{{ $pesanan->totalRupiah() }}</td>
+                        @php [$label, $jenis] = $pesanan->labelBayar(); @endphp
                         <td>
-                                <span class="badge {{ $pesanan->warnaStatus() }}">
-                                    {{ ucfirst($pesanan->status) }}
-                                </span>
+                            <span class="badge text-bg-{{ $jenis }}">{{ $label }}</span>
+                            @if ($pesanan->metode_bayar)
+                                <small class="d-block text-secondary">{{ $pesanan->metode_bayar }}</small>
+                            @endif
+                        </td>
+                        <td>
+                            <span class="badge {{ $pesanan->warnaStatus() }}">
+                                {{ ucfirst($pesanan->status) }}
+                            </span>
                         </td>
                         <td>{{ $pesanan->created_at->format('d M Y H:i') }}</td>
                         <td>
@@ -51,7 +59,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="9" class="text-center py-4 text-secondary">
+                        <td colspan="10" class="text-center py-4 text-secondary">
                             Belum ada pesanan yang masuk.
                         </td>
                     </tr>
