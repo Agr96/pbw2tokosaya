@@ -6,13 +6,7 @@
             <!-- Menu 1 -->
             <div class="w-full sm:w-1/6 px-4 mb-8">
                 <h3 class="text-lg font-semibold mb-4">{{ __('web.belanja') }}</h3>
-                <ul>
-                    <li><a href="{{ route('produk.index') }}" class="hover:text-primary">{{ __('web.belanja') }}</a></li>
-                    <li><a href="{{ route('produk.show', 1) }}" class="hover:text-primary">{{ __('web.wanita') }}</a></li>
-                    <li><a href="{{ route('produk.index') }}" class="hover:text-primary">{{ __('web.pria') }}</a></li>
-                    <li><a href="{{ route('produk.show', 1) }}" class="hover:text-primary">{{ __('web.sepatu') }}</a></li>
-                    <li><a href="{{ route('produk.show', 1) }}" class="hover:text-primary">{{ __('web.aksesoris') }}</a></li>
-                </ul>
+
             </div>
             <!-- Menu 2 -->
             <div class="w-full sm:w-1/6 px-4 mb-8">

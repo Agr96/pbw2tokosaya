@@ -129,8 +129,8 @@ return [
     'mulai_belanja'      => 'Mulai Belanja',
     'produk_di_keranjang' => ':jumlah produk di keranjang',
     'ongkir_nanti'       => 'Ongkos kirim dihitung di halaman berikutnya.',
+
     // ---------- Checkout ----------
-    'checkout'          => 'Checkout',
     'checkout_sub'      => 'Lengkapi data pengiriman untuk menyelesaikan pesanan.',
     'data_pengiriman'   => 'Data Pengiriman',
     'nama_penerima'     => 'Nama Penerima',
@@ -154,4 +154,47 @@ return [
     'simpan_nomor'      => 'Simpan nomor pesanan Anda.',
     'akan_dihubungi'    => 'Tim kami akan menghubungi Anda melalui WhatsApp untuk konfirmasi pembayaran dan pengiriman.',
     'jumlah_barang'     => 'Jumlah Barang',
+
+    // ---------- Pembayaran (Pertemuan 9) ----------
+    'pembayaran'                  => 'Pembayaran',
+    'status_pembayaran'           => 'Status Pembayaran',
+    'metode_pembayaran'           => 'Metode Pembayaran',
+    'waktu_pembayaran'            => 'Waktu Pembayaran',
+
+    // label penanda — dipakai labelBayar() di Model Pesanan
+    'belum_dibayar'               => 'Belum Dibayar',
+    'menunggu'                    => 'Menunggu',
+    'lunas'                       => 'Lunas',
+    'gagal'                       => 'Gagal',
+    'kedaluwarsa'                 => 'Kedaluwarsa',
+
+    'menunggu_pembayaran'         => 'Menunggu Pembayaran',
+    'bayar_sekarang'              => 'Bayar Sekarang',
+    'coba_bayar_lagi'             => 'Coba Bayar Lagi',
+    'buka_halaman_bayar'          => 'Buka Lagi Halaman Pembayaran',
+    'muat_ulang_status'           => 'Muat Ulang Status',
+    'pesanan_belum_dibayar'       => 'Pesanan Anda sudah tersimpan, tetapi pembayarannya belum selesai.',
+    'simpan_nomor_bayar'          => 'Simpan nomor pesanan Anda, lalu lanjutkan pembayaran dengan tombol di bawah.',
+    'pembayaran_diproses'         => 'Kami sedang menunggu kabar pembayaran dari penyedia layanan. Klik tombol muat ulang untuk memeriksa status terbaru.',
+    'gagal_membuka_pembayaran'    => 'Gagal membuka halaman pembayaran. Silakan coba beberapa saat lagi.',
+    'pesanan_tidak_bisa_dibayar'  => 'Pesanan ini sudah kedaluwarsa, dibatalkan, atau tidak dapat dibayar lagi.',
+
+    // ---------- Pengiriman (Pertemuan 11) ----------
+    'provinsi'           => 'Provinsi',
+    'kecamatan'          => 'Kecamatan',
+    'pilih_provinsi'     => '— Pilih provinsi —',
+    'pilih_kota'         => '— Pilih kota / kabupaten —',
+    'pilih_kecamatan'    => '— Pilih kecamatan —',
+    'pengiriman'         => 'Pengiriman',
+    'pilih_layanan'      => 'Pilih layanan pengiriman',
+    'pilih_alamat_dulu'  => 'Pilih kecamatan tujuan untuk melihat pilihan kurir.',
+    'memuat'             => 'Memuat…',
+    'tidak_ada_layanan'  => 'Tidak ada layanan kurir untuk tujuan ini.',
+    'ongkir_gagal'       => 'Ongkos kirim belum dapat dihitung. Silakan coba beberapa saat lagi.',
+    'berat_total'        => 'Berat total',
+    'estimasi'           => 'estimasi',
+    'layanan_tidak_berlaku' => 'Pilihan layanan pengiriman sudah tidak berlaku. Silakan pilih ulang.',
+    'wilayah_tidak_cocok'   => 'Kota atau kecamatan tidak sesuai dengan provinsi yang dipilih.',
+    'keranjang_kosong'   => 'Keranjang Anda masih kosong.',
+
 ];

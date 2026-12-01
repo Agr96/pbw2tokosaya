@@ -62,10 +62,6 @@
                                 @endif
                             </div>
 
-                            <button class="bg-primary border border-transparent hover:bg-transparent hover:border-primary text-white hover:text-primary font-semibold py-2 px-4 rounded-full w-full">
-                                {{ __('web.tambah_keranjang') }}
-                            </button>
-
                         </div>
                     </div>
                 @endforeach

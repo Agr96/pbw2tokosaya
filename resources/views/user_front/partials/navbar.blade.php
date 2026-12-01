@@ -25,41 +25,13 @@
                 <li><a href="{{ route('home') }}" class="hover:text-secondary font-semibold">{{ __('web.beranda') }}</a></li>
 
                 <!-- Primary Dropdown -->
-                <li class="relative group" x-data="{ open: false }">
-                    <a href="{{ route('produk.index') }}" @mouseover="open = true" @mouseleave="open = false" class="hover:text-secondary font-semibold flex items-center">
-                        {{ __('web.kategori_utama') }}
-                        <i :class="open ? 'fas fa-chevron-up ml-1 text-xs' : 'fas fa-chevron-down ml-1 text-xs'"></i>
-                    </a>
-                    <ul
-                        x-show="open"
-                        @mouseover="open = true"
-                        @mouseleave="open = false"
-                        class="absolute left-0 bg-white text-black space-y-2 mt-1 p-2 rounded shadow-lg"
-                    >
-                        <li><a href="{{ route('produk.index') }}" class="min-w-40 block px-4 py-2 hover:bg-primary hover:text-white rounded">{{ __('web.item_1') }}</a></li>
-                        <li><a href="{{ route('produk.index') }}" class="min-w-40 block px-4 py-2 hover:bg-primary hover:text-white rounded">{{ __('web.item_2') }}</a></li>
-                    </ul>
-                </li>
+
 
                 <!-- Secondary Dropdown -->
-                <li class="relative group" x-data="{ open: false }">
-                    <a href="{{ route('produk.index') }}" @mouseover="open = true" @mouseleave="open = false" class="hover:text-secondary font-semibold flex items-center">
-                        {{ __('web.kategori_sekunder') }}
-                        <i :class="open ? 'fas fa-chevron-up ml-1 text-xs' : 'fas fa-chevron-down ml-1 text-xs'"></i>
-                    </a>
-                    <ul
-                        x-show="open"
-                        @mouseover="open = true"
-                        @mouseleave="open = false"
-                        class="absolute left-0 bg-white text-black space-y-2 mt-1 p-2 rounded shadow-lg"
-                    >
-                        <li><a href="{{ route('produk.index') }}" class="min-w-40 block px-4 py-2 hover:bg-primary hover:text-white rounded">{{ __('web.item_1') }}</a></li>
-                        <li><a href="{{ route('produk.index') }}" class="min-w-40 block px-4 py-2 hover:bg-primary hover:text-white rounded">{{ __('web.item_2') }}</a></li>
-                    </ul>
-                </li>
+
 
                 <li><a href="{{ route('produk.index') }}" class="hover:text-secondary font-semibold">{{ __('web.produk') }}</a></li>
-                <li><a href="checkout.html" class="hover:text-secondary font-semibold">{{ __('web.checkout') }}</a></li>
+
             </ul>
         </nav>
 
