@@ -51,6 +51,14 @@
                     </a>
                 </li>
 
+                <li class="nav-item">
+                    <a href="{{ route('back_office.whatsapp.index') }}"
+                       class="nav-link {{ request()->routeIs('back_office.whatsapp.*') ? 'active' : '' }}">
+                        <i class="nav-icon bi bi-whatsapp"></i>
+                        <p>Riwayat WhatsApp</p>
+                    </a>
+                </li>
+
             </ul>
         </nav>
     </div>
