@@ -3,18 +3,38 @@
 use App\Http\Controllers\BackOffice\AuthController;
 use App\Http\Controllers\BackOffice\DashboardController;
 use App\Http\Controllers\BackOffice\KategoriController;
+use App\Http\Controllers\BackOffice\PesananController;
 use App\Http\Controllers\BackOffice\ProdukController as ProdukBackOffice;
+use App\Http\Controllers\BahasaController;
+use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\HalamanController;
+use App\Http\Controllers\KeranjangController;
+use App\Http\Controllers\MidtransNotifikasiController;
 use App\Http\Controllers\ProdukController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\BahasaController;
-use App\Http\Controllers\KeranjangController;
-use App\Http\Controllers\CheckoutController;
-use App\Http\Controllers\BackOffice\PesananController;
+use App\Http\Controllers\OngkirController;
 
+Route::controller(OngkirController::class)
+    ->prefix('ongkir')
+    ->name('ongkir.')
+    ->middleware('throttle:30,1')
+    ->group(function () {
+        Route::get('/kota/{provinsi}', 'kota')->whereNumber('provinsi')->name('kota');
+        Route::get('/kecamatan/{kota}', 'kecamatan')->whereNumber('kota')->name('kecamatan');
+        Route::post('/hitung', 'hitung')->name('hitung');
+    });
+
+// Webhook Midtrans (di luar grup locale dan admin)
+Route::post('/midtrans/notifikasi', MidtransNotifikasiController::class)
+    ->middleware('throttle:120,1')
+    ->name('midtrans.notifikasi');
 
 // Route untuk mengubah bahasa
 Route::get('/bahasa/{kode}', [BahasaController::class, 'ganti'])->name('bahasa.ganti');
+
+// =========================
+// HALAMAN PUBLIK
+// =========================
 
 Route::get('/', [HalamanController::class, 'home'])
     ->name('home');
@@ -22,17 +42,42 @@ Route::get('/', [HalamanController::class, 'home'])
 Route::get('/kontak', [HalamanController::class, 'kontak'])
     ->name('kontak');
 
-
-// =========================
-// HALAMAN PUBLIK
-// =========================
-
 Route::get('/produk', [ProdukController::class, 'index'])
     ->name('produk.index');
 
 // Detail produk berdasarkan slug
 Route::get('/produk/{produk:slug}', [ProdukController::class, 'show'])
     ->name('produk.show');
+
+
+// =========================
+// KERANJANG & CHECKOUT
+// =========================
+
+Route::controller(KeranjangController::class)->prefix('keranjang')->name('keranjang.')->group(function () {
+    Route::get('/',                 'index')->name('index');
+    Route::post('/tambah/{produk}', 'tambah')->name('tambah');
+    Route::patch('/{produk}',       'ubah')->name('ubah');
+    Route::delete('/{produk}',      'hapus')->name('hapus');
+    Route::delete('/',              'kosongkan')->name('kosongkan');
+});
+
+Route::controller(CheckoutController::class)->prefix('checkout')->name('checkout.')->group(function () {
+    Route::get('/', 'index')->name('index');
+    Route::post('/', 'proses')->name('proses');
+    Route::get('/selesai/{pesanan:kode_pesanan}', 'selesai')->name('selesai');
+
+    // ---- baru di Pertemuan 9 ----
+    Route::get('/belum-bayar/{pesanan:kode_pesanan}', 'belumBayar')->name('belum_bayar');
+    Route::post('/bayar/{pesanan:kode_pesanan}', 'bayar')
+        ->middleware('throttle:5,1')
+        ->name('bayar');
+
+    // ---- baru di Pertemuan 10 (G.6) ----
+    Route::post('/periksa-bayar/{pesanan:kode_pesanan}', 'periksaBayar')
+        ->middleware('throttle:5,1')
+        ->name('periksa');
+});
 
 
 // =========================
@@ -50,11 +95,10 @@ Route::prefix('back-office')
         Route::post('/login', [AuthController::class, 'proses'])
             ->name('login.proses');
 
-
         // Hanya admin yang sudah login
         Route::middleware('admin')->group(function () {
-            Route::get('/pesanan',                  [PesananController::class, 'index'])->name('pesanan.index');
-            Route::get('/pesanan/{pesanan}',        [PesananController::class, 'show'])->name('pesanan.show');
+            Route::get('/pesanan',                    [PesananController::class, 'index'])->name('pesanan.index');
+            Route::get('/pesanan/{pesanan}',          [PesananController::class, 'show'])->name('pesanan.show');
             Route::patch('/pesanan/{pesanan}/status', [PesananController::class, 'ubahStatus'])->name('pesanan.status');
 
             // Dashboard
@@ -65,32 +109,12 @@ Route::prefix('back-office')
             Route::post('/logout', [AuthController::class, 'logout'])
                 ->name('logout');
 
-
             // CRUD Kategori
             Route::resource('kategori', KategoriController::class)
                 ->except(['show']);
 
-
             // CRUD Produk Back Office
             Route::resource('produk', ProdukBackOffice::class)
                 ->except(['show']);
-
         });
     });
-
-Route::controller(KeranjangController::class)->prefix('keranjang')->name('keranjang.')->group(function () {
-
-    Route::get('/',                    'index')->name('index');
-    Route::post('/tamb  ah/{produk}',    'tambah')->name('tambah');
-    Route::patch('/{produk}',          'ubah')->name('ubah');
-    Route::delete('/{produk}',         'hapus')->name('hapus');
-    Route::delete('/',                 'kosongkan')->name('kosongkan');
-
-});
-
-Route::controller(CheckoutController::class)->prefix('checkout')->name('checkout.')->group(function () {
-    Route::get('/',        'index')->name('index');
-    Route::post('/',       'proses')->name('proses');
-    Route::get('/selesai/{pesanan:kode_pesanan}', 'selesai')->name('selesai');
-});
-
