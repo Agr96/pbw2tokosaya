@@ -22,6 +22,11 @@ class Pesanan extends Model
         // ---- baru di Pertemuan 11 ----
         'provinsi', 'kecamatan', 'kecamatan_id',
         'kurir', 'layanan_kurir', 'estimasi_kirim', 'berat_total',
+        'batas_bayar'       => 'datetime',
+        'dibayar_pada'      => 'datetime',
+        'stok_dikembalikan' => 'boolean',
+        'kabari_whatsapp'   => 'boolean',   // ← Pertemuan 12
+
 
     ];
 
@@ -111,4 +116,10 @@ class Pesanan extends Model
             default       => [__('web.belum_dibayar'), 'secondary'],
         };
     }
+
+    public function pesanWhatsapp()
+    {
+        return $this->hasMany(PesanWhatsapp::class);
+    }
+
 }
