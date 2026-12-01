@@ -4,8 +4,9 @@ namespace App\Http\Controllers\BackOffice;
 
 use App\Http\Controllers\Controller;
 use App\Models\Pesanan;
+use App\Services\Notifikasi;
 use Illuminate\Http\Request;
-
+use Illuminate\Support\Facades\DB;
 
 class PesananController extends Controller
 {
@@ -21,18 +22,60 @@ class PesananController extends Controller
 
     public function show(Pesanan $pesanan)
     {
-        $pesanan->load('detail.produk');
+        $pesanan->load('detail.produk', 'pembayaran');
 
         return view('back_office.pesanan.show', compact('pesanan'));
     }
 
     public function ubahStatus(Request $request, Pesanan $pesanan)
     {
+        $statusLama = $pesanan->status;   // ← Pertemuan 12
+
         $data = $request->validate([
             'status' => ['required', 'in:baru,diproses,dikirim,selesai,batal'],
         ]);
 
-        $pesanan->update($data);
+        $respon = DB::transaction(function () use ($data, $pesanan) {
+
+            // Kunci baris, lalu baca keadaan TERBARU
+            $pesanan = Pesanan::lockForUpdate()->findOrFail($pesanan->id);
+
+            // Aturan 1: pesanan batal tidak dihidupkan lagi (stok sudah dilepas)
+            if ($pesanan->status === 'batal' && $data['status'] !== 'batal') {
+                return back()->with('gagal', 'Pesanan yang sudah batal tidak bisa diaktifkan kembali.');
+            }
+
+            // Aturan 2: barang tidak dikirim sebelum uangnya masuk
+            if (in_array($data['status'], ['dikirim', 'selesai'], true) && ! $pesanan->sudahLunas()) {
+                return back()->with('gagal',
+                    'Pesanan ini belum lunas, jadi belum bisa ditandai ' . $data['status'] . '.');
+            }
+
+            // Aturan 3: pembeli yang memegang nomor VA masih bisa membayar
+            if ($data['status'] === 'batal' && $pesanan->status_bayar === 'pending') {
+                return back()->with('gagal',
+                    'Pembayaran pesanan ini masih berjalan. Tunggu sampai lunas atau kedaluwarsa.');
+            }
+
+            $pesanan->status = $data['status'];
+
+            if ($data['status'] === 'batal') {
+                $pesanan->kembalikanStok();   // aman: baris sudah terkunci
+            }
+
+            $pesanan->save();
+
+            return null;
+        });
+
+        if ($respon) {
+            return $respon;
+        }
+
+        // Pertemuan 12: kabari pembeli saat pesanan berpindah menjadi dikirim (di luar transaksi)
+        if ($statusLama !== 'dikirim' && $data['status'] === 'dikirim') {
+            Notifikasi::pesananDikirim($pesanan->fresh());
+        }
 
         return back()->with('sukses', 'Status pesanan berhasil diperbarui.');
     }

@@ -1,4 +1,4 @@
-@extends('user_front.layouts.app')
+﻿@extends('user_front.layouts.app')
 
 @section('judul', __('web.checkout'))
 
@@ -64,6 +64,16 @@
                             <p class="text-primary text-sm mt-1 mb-0">{{ $message }}</p>
                             @enderror
                         </div>
+
+                        <div class="mb-4">
+                            <label class="flex items-center cursor-pointer">
+                                <input type="checkbox" name="kabari_whatsapp" value="1" class="mr-2"
+                                    @checked(old('kabari_whatsapp'))>
+                                <span>{{ __('web.kabari_whatsapp') }}</span>
+                            </label>
+                            <p class="text-sm text-gray-txt mt-1 mb-0">{{ __('web.kabari_whatsapp_ket') }}</p>
+                        </div>
+
 
                         <div class="mb-4">
                             <label class="block font-medium mb-2">{{ __('web.alamat_lengkap') }}</label>
@@ -213,19 +223,19 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            const teks = @json([
+            const teks = {{ Js::from([
         'kota'      => __('web.pilih_kota'),
         'kecamatan' => __('web.pilih_kecamatan'),
         'alamat'    => __('web.pilih_alamat_dulu'),
         'memuat'    => __('web.memuat'),
         'kosong'    => __('web.tidak_ada_layanan'),
         'estimasi'  => __('web.estimasi'),
-    ]);
-            const alamat = @json([
+    ]) }};
+            const alamat = {{ Js::from([
         'kota'      => url('ongkir/kota'),
         'kecamatan' => url('ongkir/kecamatan'),
         'hitung'    => route('ongkir.hitung'),
-    ]);
+    ]) }};
 
             const form      = document.getElementById('form-checkout');
             const token     = form.querySelector('input[name="_token"]').value;

@@ -197,5 +197,8 @@ return [
     'layanan_tidak_berlaku' => 'The selected shipping service is no longer valid. Please choose again.',
     'wilayah_tidak_cocok'   => 'The city or district does not match the selected province.',
     'keranjang_kosong'   => 'Your cart is empty.',
+// ---------- WhatsApp (Pertemuan 12) ----------
+    'kabari_whatsapp' => 'Send order updates to my WhatsApp number',
+    'kabari_whatsapp_ket' => 'We only send updates about this order: received, paid, and shipped.',
 
 ];

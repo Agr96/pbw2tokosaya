@@ -2,17 +2,15 @@
 
 namespace App\Services;
 
+use App\Models\Pembayaran;
 use App\Models\Pesanan;
+use App\Models\Produk;
 use Illuminate\Http\Client\ConnectionException;
-use Illuminate\Support\Facades\DB;           // dipakai mulai Pertemuan 10
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use RuntimeException;
-// Tambahkan di bagian atas app/Services/Midtrans.php bersama use lainnya:
-use App\Models\Pembayaran;
-use App\Models\Produk;
-
 
 class Midtrans
 {
@@ -71,7 +69,6 @@ class Midtrans
                 'price'    => (int) round($pesanan->ongkir),
                 'quantity' => 1,
             ];
-
         }
 
         // ---------- 5. Memeriksa jumlah sebelum dikirim ----------
@@ -155,12 +152,13 @@ class Midtrans
 
         return $pesanan->midtrans_redirect_url;
     }
-
     /** Menerjemahkan status Midtrans menjadi status_bayar kita, lalu menerapkannya.
      *  Aman dijalankan berulang kali dan bersamaan. Dipakai webhook dan pemeriksaan manual (G.6). */
     public static function terapkan(Pesanan $pesanan, array $muatan): string
     {
-        return DB::transaction(function () use ($pesanan, $muatan) {
+        $jadiLunas = false;   // ← Pertemuan 12
+
+        $hasil = DB::transaction(function () use ($pesanan, $muatan, &$jadiLunas) {
 
             // 1. Kunci baris: notifikasi bersamaan harus antre
             $pesanan = Pesanan::lockForUpdate()->findOrFail($pesanan->id);
@@ -219,10 +217,20 @@ class Midtrans
                 }
             }
 
+            // Pertemuan 12: tandai perpindahan menjadi lunas
+            $jadiLunas = $lama !== 'lunas' && $baru === 'lunas';
+
             $pesanan->save();
 
             return $baru;
         }, 3);   // 3 percobaan bila terjadi deadlock
+
+        // Di LUAR transaksi: baris pesanan sudah tidak terkunci
+        if ($jadiLunas) {
+            Notifikasi::pembayaranLunas($pesanan->fresh());
+        }
+
+        return $hasil;
     }
 
     /** Membaca status terkini sebuah transaksi dari Midtrans, lalu menerapkannya lewat terapkan(). */
@@ -252,5 +260,4 @@ class Midtrans
 
         return self::terapkan($pesanan, $jawaban->json());
     }
-
 }

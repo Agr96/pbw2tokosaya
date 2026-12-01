@@ -13,6 +13,7 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use RuntimeException;
+use App\Services\Notifikasi;
 
 class CheckoutController extends Controller
 {
@@ -113,6 +114,8 @@ class CheckoutController extends Controller
             'layanan_kurir'  => $layanan['layanan'],
             'estimasi_kirim' => $layanan['estimasi'],
             'berat_total'    => $berat,
+            'kabari_whatsapp' => $request->boolean('kabari_whatsapp'),   // ← Pertemuan 12
+
         ]);
 
         // ---------- 2. Simpan pesanan dalam satu transaksi database ----------
@@ -149,6 +152,7 @@ class CheckoutController extends Controller
                         'harga'       => $produk->harga,
                         'jumlah'      => $item->jumlah,
                         'subtotal'    => $subtotalBaris,
+
                     ];
 
                     // Kurangi stok produk
@@ -161,6 +165,7 @@ class CheckoutController extends Controller
                     'ongkir'       => $ongkir,                  // ← Pertemuan 11
                     'total'        => $subtotal + $ongkir,      // ← Pertemuan 11
                     'status'       => 'baru',
+
                 ]));
 
                 $pesanan->detail()->createMany($baris);
@@ -178,6 +183,8 @@ class CheckoutController extends Controller
 
         // ---------- 4. Tandai agar pemesan boleh melihat pesanannya ----------
         session(['pesanan_terakhir' => $pesanan->kode_pesanan]);
+
+        Notifikasi::pesananDibuat($pesanan);   // ← Pertemuan 12
 
         // ---------- 5. Minta halaman pembayaran ----------
         // Sengaja di luar DB::transaction — lihat penjelasan I.2
