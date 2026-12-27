@@ -122,4 +122,9 @@ class Pesanan extends Model
         return $this->hasMany(PesanWhatsapp::class);
     }
 
+    public function pesanEmail()
+    {
+        return $this->hasMany(PesanEmail::class);
+    }
+
 }
