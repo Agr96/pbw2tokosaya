@@ -26,6 +26,11 @@ return Application::configure(basePath: dirname(__DIR__))
             fn (Request $request) => route('back_office.login')
         );
 
+        $middleware->validateCsrfTokens(except: [
+            'midtrans/*',
+        ]);
+
+
 
     })
     ->withExceptions(function (Exceptions $exceptions): void {

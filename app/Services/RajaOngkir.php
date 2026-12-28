@@ -78,7 +78,7 @@ class RajaOngkir
 
         $kunci = "ongkir:{$asal}:{$tujuanId}:{$beratGram}:{$kurir}";
 
-        return Cache::remember($kunci, now()->addMinutes(config('rajaongkir.simpan_menit')),
+        $hasil = Cache::remember($kunci, now()->addMinutes(config('rajaongkir.simpan_menit')),
             function () use ($asal, $tujuanId, $beratGram, $kurir) {
 
                 $data = self::minta('post', 'calculate/district/domestic-cost', [
@@ -99,8 +99,11 @@ class RajaOngkir
                         'estimasi'  => (string) ($baris['etd'] ?? ''),
                     ])
                     ->sortBy('biaya')
-                    ->values();
+                    ->values()
+                    ->all();
             });
+
+        return collect($hasil);
     }
 
     /** Satu-satunya tempat yang benar-benar berbicara dengan RajaOngkir */
