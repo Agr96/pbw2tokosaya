@@ -59,6 +59,14 @@
                     </a>
                 </li>
 
+                <li class="nav-item">
+                    <a href="{{ route('back_office.email.index') }}"
+                       class="nav-link {{ request()->routeIs('back_office.email.*') ? 'active' : '' }}">
+                        <i class="nav-icon bi bi-envelope"></i>
+                        <p>Riwayat Email</p>
+                    </a>
+                </li>
+
             </ul>
         </nav>
     </div>

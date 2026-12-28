@@ -55,6 +55,10 @@
                         <td>
                             <a href="{{ route('back_office.pesanan.show', $pesanan) }}"
                                class="btn btn-primary btn-sm">Lihat Detail</a>
+                            <a href="{{ route('back_office.email.pratinjau', ['diterima', $pesanan]) }}" target="_blank"
+                               class="btn btn-outline-secondary btn-sm">Pratinjau Email Diterima</a>
+                            <a href="{{ route('back_office.email.pratinjau', ['lunas', $pesanan]) }}" target="_blank"
+                               class="btn btn-outline-secondary btn-sm">Pratinjau Email Lunas</a>
                         </td>
                     </tr>
                 @empty

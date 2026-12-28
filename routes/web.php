@@ -17,6 +17,7 @@ use App\Http\Controllers\BackOffice\PesanWhatsappController;
 use App\Mail\PembayaranLunas;
 use App\Mail\PesananDiterima;
 use App\Models\Pesanan;
+use App\Http\Controllers\BackOffice\PesanEmailController;
 
 
 Route::controller(OngkirController::class)
@@ -119,6 +120,11 @@ Route::prefix('back-office')
                     default    => abort(404),
                 };
             })->name('email.pratinjau');
+            Route::get('/email', [PesanEmailController::class, 'index'])->name('email.index');
+            Route::post('/email/{email}/kirim-ulang', [PesanEmailController::class, 'kirimUlang'])
+                ->middleware('throttle:10,1')
+                ->name('email.kirim_ulang');
+
 
 
 
