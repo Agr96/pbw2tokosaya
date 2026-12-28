@@ -19,7 +19,9 @@ use App\Mail\PesananDiterima;
 use App\Models\Pesanan;
 use App\Http\Controllers\BackOffice\PesanEmailController;
 use App\Http\Controllers\BackOffice\AgendaController;
+use App\Http\Controllers\KontakController;
 
+Route::get('/kontak', [KontakController::class, 'index'])->name('kontak');
 
 Route::controller(OngkirController::class)
     ->prefix('ongkir')

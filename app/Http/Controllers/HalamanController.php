@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Produk;
+use App\Models\PengaturanToko;
 
 class HalamanController extends Controller
 {
@@ -19,6 +20,8 @@ class HalamanController extends Controller
 
     public function kontak()
     {
-        return view('user_front.kontak');
+        return view('user_front.kontak', [
+            'toko' => PengaturanToko::utama(),
+        ]);
     }
 }
