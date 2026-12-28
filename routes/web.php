@@ -20,6 +20,13 @@ use App\Models\Pesanan;
 use App\Http\Controllers\BackOffice\PesanEmailController;
 use App\Http\Controllers\BackOffice\AgendaController;
 use App\Http\Controllers\KontakController;
+use App\Http\Controllers\BackOffice\PengaturanTokoController;
+
+Route::get('/pengaturan-toko', [PengaturanTokoController::class, 'edit'])
+    ->name('pengaturan_toko.edit');
+Route::get('/pengaturan-toko', [PengaturanTokoController::class, 'edit'])->name('pengaturan_toko.edit');
+Route::put('/pengaturan-toko', [PengaturanTokoController::class, 'update'])->name('pengaturan_toko.update');
+
 
 Route::get('/kontak', [KontakController::class, 'index'])->name('kontak');
 

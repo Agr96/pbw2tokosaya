@@ -68,7 +68,7 @@
                 </li>
 
                 <li class="nav-item">
-                    <a href="{{ route('back_office.pengaturan_toko.edit') }}"
+                    <a href="{{ route('pengaturan_toko.edit') }}"
                        class="nav-link {{ request()->routeIs('back_office.pengaturan_toko.*') ? 'active' : '' }}">
                         <i class="nav-icon bi bi-geo-alt"></i>
                         <p>Pengaturan Toko</p>

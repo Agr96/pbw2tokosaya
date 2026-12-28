@@ -6,7 +6,7 @@
 
     @include('back_office.partials.pesan')
 
-    <form method="POST" action="{{ route('back_office.pengaturan_toko.update') }}">
+    <form method="POST" action="{{ route('pengaturan_toko.update') }}">
         @csrf
         @method('PUT')
 

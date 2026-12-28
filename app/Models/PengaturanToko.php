@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Cache;
 
 class PengaturanToko extends Model
 {
@@ -19,13 +20,26 @@ class PengaturanToko extends Model
     /** Versi sementara Tahap 2 — diganti di Tahap 4 */
     public static function utama(): self
     {
-        return new static([
-            'nama_toko' => config('app.name'),
-            'alamat'    => 'Jl. Contoh No. 1, Denpasar, Bali',
-            'lintang'   => config('maps.awal.lintang'),
-            'bujur'     => config('maps.awal.bujur'),
-            'zoom'      => config('maps.awal.zoom'),
-        ]);
+        $data = Cache::rememberForever('pengaturan_toko', function () {
+            $toko = static::firstOrCreate(['id' => 1], [
+                'nama_toko' => config('app.name'),
+                'alamat'    => 'Alamat toko belum diatur',
+                'lintang'   => config('maps.awal.lintang'),
+                'bujur'     => config('maps.awal.bujur'),
+                'zoom'      => config('maps.awal.zoom'),
+            ]);
+
+            return $toko->getAttributes();
+        });
+
+        // Rekonstruksi model dari atribut mentah agar casts (float/int) tetap berjalan
+        return (new static())->newFromBuilder($data);
+    }
+
+    protected static function booted(): void
+    {
+        // Setiap kali pengaturan disimpan, salinan di cache dibuang
+        static::saved(fn () => Cache::forget('pengaturan_toko'));
     }
 
     /** Koordinat dalam bentuk "lintang,bujur" — selalu dengan titik desimal */
