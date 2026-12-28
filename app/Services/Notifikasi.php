@@ -3,6 +3,9 @@
 namespace App\Services;
 
 use App\Models\Pesanan;
+use App\Mail\PembayaranLunas;
+use App\Mail\PesananDiterima;
+
 
 class Notifikasi
 {
@@ -18,6 +21,10 @@ class Notifikasi
             '',
             'Mohon selesaikan pembayaran dalam 24 jam. Kami akan mengabari Anda begitu pembayaran diterima.',
         ]));
+        self::whatsappSekali($pesanan, 'pesanan_dibuat', implode("\n", [
+            // ... isi pesan WhatsApp dari Pertemuan 12, tidak berubah
+        ]));
+        self::emailSekali($pesanan, 'pesanan_dibuat', new PesananDiterima($pesanan));   // ← Pertemuan 13
     }
 
     public static function pembayaranLunas(Pesanan $pesanan): void
@@ -29,6 +36,11 @@ class Notifikasi
             '',
             'Pesanan Anda segera kami kemas dan kirim dengan ' . self::kurir($pesanan) . '.',
         ]));
+        self::whatsappSekali($pesanan, 'pembayaran_lunas', implode("\n", [
+            // ... tidak berubah
+        ]));
+
+        self::emailSekali($pesanan, 'pembayaran_lunas', new PembayaranLunas($pesanan));   // ← Pertemuan 13
     }
 
     public static function pesananDikirim(Pesanan $pesanan): void
@@ -47,7 +59,7 @@ class Notifikasi
     private static function whatsappSekali(Pesanan $pesanan, string $jenis, string $isi): void
     {
         // Hanya kepada pembeli yang mencentang persetujuan
-        if (! $pesanan->kabari_whatsapp) {
+        if (!$pesanan->kabari_whatsapp) {
             return;
         }
 
@@ -66,5 +78,21 @@ class Notifikasi
     private static function kurir(Pesanan $pesanan): string
     {
         return trim("{$pesanan->kurir} {$pesanan->layanan_kurir}") ?: 'kurir pilihan Anda';
+    }
+
+    private static function emailSekali(Pesanan $pesanan, string $jenis, \Illuminate\Mail\Mailable $surat): void
+    {
+        $sudahTerkirim = $pesanan->pesanEmail()
+            ->where('jenis', $jenis)
+            ->where('berhasil', true)
+            ->exists();
+
+        if ($sudahTerkirim) {
+            return;
+        }
+
+        $pesanan->loadMissing('detail');
+
+        Email::kirim($pesanan->email, $surat, $jenis, $pesanan);
     }
 }
