@@ -74,4 +74,45 @@
         </div>
     </div>
 
+
+
+
+    <div class="card mt-3">
+        <div class="card-header d-flex align-items-center">
+            <h3 class="card-title mb-0">Kalender Agenda</h3>
+            <span class="ms-auto small text-secondary">Pilih tanggal untuk menambah · seret untuk memindah</span>
+        </div>
+        <div class="card-body">
+            <div id="pesanKalender" class="alert d-none py-2" role="status"></div>
+
+            <div id="kalender"
+                 data-url-data="{{ route('back_office.agenda.data') }}"
+                 data-url-simpan="{{ route('back_office.agenda.store') }}"
+                 data-url-agenda="{{ route('back_office.agenda.update', 'ID_AGENDA') }}"></div>
+
+            <div class="d-flex flex-wrap gap-3 mt-3 small">
+                @foreach (\App\Models\Agenda::LABEL as $jenis => $label)
+                    <span><span class="d-inline-block rounded me-1" style="width:12px;height:12px;background:{{ \App\Models\Agenda::WARNA[$jenis] }}"></span>{{ $label }}</span>
+                @endforeach
+                <span><span class="d-inline-block rounded me-1" style="width:12px;height:12px;background:#C62828"></span>Pesanan perlu dikirim</span>
+                <span><span class="d-inline-block rounded me-1" style="width:12px;height:12px;background:#7F1D1D"></span>Perlu dikirim, lebih dari 2 hari</span>
+            </div>
+        </div>
+    </div>
+
+    @include('back_office.dashboard._modal-agenda')
+
+    @push('css')
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@7.2.0/skeleton.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@7.2.0/themes/classic/theme.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@7.2.0/themes/classic/palette.css">
+    @endpush
+
+    @push('js')
+        <script src="https://cdn.jsdelivr.net/npm/fullcalendar@7.2.0/all/global.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/fullcalendar@7.2.0/themes/classic/global.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/fullcalendar@7.2.0/locales/id/global.js"></script>
+        <script src="{{ asset('back_office/js/kalender.js') }}"></script>
+    @endpush
+
 @endsection
