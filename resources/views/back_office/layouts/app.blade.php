@@ -9,8 +9,21 @@
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="{{ asset('back_office/css/adminlte.css') }}">
+
+
+
+    {{-- ... baris yang sudah ada ... --}}
+    <meta name="csrf-token" content="{{ csrf_token() }}">            {{-- ← Pertemuan 14 --}}
+
+    <link rel="stylesheet" href="{{ asset('back_office/css/adminlte.css') }}">
+    @stack('css')                                                    {{-- ← Pertemuan 14 --}}
+
 </head>
+
 <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"></script>
+<script src="{{ asset('back_office/js/adminlte.js') }}"></script>
+@stack('js')                                                     {{-- ← Pertemuan 14 --}}
 
 <div class="app-wrapper">
 
