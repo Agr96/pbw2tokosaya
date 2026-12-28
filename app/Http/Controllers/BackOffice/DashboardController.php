@@ -18,6 +18,7 @@ class DashboardController extends Controller
             'kategori'     => Kategori::count(),
             'pesanan_baru' => Pesanan::where('status', 'baru')->count(),
             'admin_aktif'  => User::where('role', 'admin')->count(),
+            'perlu_dikirim' => Pesanan::perluDikirim()->count(),
         ];
 
         return view('back_office.dashboard', compact('ringkasan'));

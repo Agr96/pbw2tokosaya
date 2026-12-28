@@ -50,6 +50,20 @@
             </div>
         </div>
 
+        <div class="col-lg-3 col-6">
+            <div class="small-box text-bg-danger">
+                <div class="inner">
+                    <h3>{{ $ringkasan['perlu_dikirim'] }}</h3>
+                    <p>Perlu Dikirim</p>
+                </div>
+                <i class="small-box-icon bi bi-truck"></i>
+                <a href="{{ route('back_office.pesanan.index') }}" class="small-box-footer link-light link-underline-opacity-0">
+                    Lihat pesanan <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+
     </div>
 
     <div class="card">
