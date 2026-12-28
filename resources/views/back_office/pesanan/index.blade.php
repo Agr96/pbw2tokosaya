@@ -23,6 +23,7 @@
                     <th>Kota</th>
                     <th>Jumlah</th>
                     <th>Total</th>
+                    <th>Pembayaran</th>
                     <th>Status</th>
                     <th>Tanggal</th>
                     <th style="width:120px">Aksi</th>
@@ -38,20 +39,31 @@
                         <td>{{ $pesanan->kota }}</td>
                         <td>{{ $pesanan->detail_sum_jumlah }} item</td>
                         <td class="fw-bold">{{ $pesanan->totalRupiah() }}</td>
+                        @php [$label, $jenis] = $pesanan->labelBayar(); @endphp
                         <td>
-                                <span class="badge {{ $pesanan->warnaStatus() }}">
-                                    {{ ucfirst($pesanan->status) }}
-                                </span>
+                            <span class="badge text-bg-{{ $jenis }}">{{ $label }}</span>
+                            @if ($pesanan->metode_bayar)
+                                <small class="d-block text-secondary">{{ $pesanan->metode_bayar }}</small>
+                            @endif
+                        </td>
+                        <td>
+                            <span class="badge {{ $pesanan->warnaStatus() }}">
+                                {{ ucfirst($pesanan->status) }}
+                            </span>
                         </td>
                         <td>{{ $pesanan->created_at->format('d M Y H:i') }}</td>
                         <td>
                             <a href="{{ route('back_office.pesanan.show', $pesanan) }}"
                                class="btn btn-primary btn-sm">Lihat Detail</a>
+                            <a href="{{ route('back_office.email.pratinjau', ['diterima', $pesanan]) }}" target="_blank"
+                               class="btn btn-outline-secondary btn-sm">Pratinjau Email Diterima</a>
+                            <a href="{{ route('back_office.email.pratinjau', ['lunas', $pesanan]) }}" target="_blank"
+                               class="btn btn-outline-secondary btn-sm">Pratinjau Email Lunas</a>
                         </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="9" class="text-center py-4 text-secondary">
+                        <td colspan="10" class="text-center py-4 text-secondary">
                             Belum ada pesanan yang masuk.
                         </td>
                     </tr>
