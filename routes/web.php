@@ -14,6 +14,9 @@ use App\Http\Controllers\ProdukController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\OngkirController;
 use App\Http\Controllers\BackOffice\PesanWhatsappController;
+use App\Mail\PembayaranLunas;
+use App\Mail\PesananDiterima;
+use App\Models\Pesanan;
 
 
 Route::controller(OngkirController::class)
@@ -109,6 +112,14 @@ Route::prefix('back-office')
             Route::post('/whatsapp/uji', [PesanWhatsappController::class, 'kirimUji'])
                 ->middleware('throttle:5,1')
                 ->name('whatsapp.uji');
+            Route::get('/email/pratinjau/{jenis}/{pesanan}', function (string $jenis, Pesanan $pesanan) {
+                return match ($jenis) {
+                    'diterima' => new PesananDiterima($pesanan),
+                    'lunas'    => new PembayaranLunas($pesanan),
+                    default    => abort(404),
+                };
+            })->name('email.pratinjau');
+
 
 
             // Dashboard
